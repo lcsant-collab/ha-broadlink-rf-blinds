@@ -1,0 +1,14 @@
+# Fictional entities / Entidades fictícias
+type: vertical-stack
+cards:
+  - type: tile
+    entity: cover.demo_a
+    features:
+      - type: cover-open-close
+      - type: cover-position
+  - type: tile
+    entity: cover.demo_b
+    features:
+      - type: cover-open-close
+  - type: tile
+    entity: switch.demo_a_vacation

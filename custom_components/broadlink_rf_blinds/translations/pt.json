@@ -4,7 +4,7 @@
     "step": {
       "user": {
         "title": "Persiana RF",
-        "description": "Use nomes de comandos já aprendidos. Meça os tempos em segundos.",
+        "description": "Calibração opcional. Deixe os dois tempos vazios para abrir, fechar e parar. Para porcentagens, informe os dois tempos completos em segundos.",
         "data": {
           "name": "Nome",
           "remote": "Controle BroadLink",
@@ -14,12 +14,13 @@
           "stop": "Parar",
           "rise": "Tempo de subida",
           "fall": "Tempo de descida",
-          "delay": "Compensação de parada"
+          "delay": "Compensação de parada",
+          "restore": "Recuperar estimativa após desligamento normal"
         }
       },
       "reconfigure": {
         "title": "Persiana RF",
-        "description": "Use nomes de comandos já aprendidos. Meça os tempos em segundos.",
+        "description": "Calibração opcional. Deixe os dois tempos vazios para abrir, fechar e parar. Para porcentagens, informe os dois tempos completos em segundos.",
         "data": {
           "name": "Nome",
           "remote": "Controle BroadLink",
@@ -29,7 +30,8 @@
           "stop": "Parar",
           "rise": "Tempo de subida",
           "fall": "Tempo de descida",
-          "delay": "Compensação de parada"
+          "delay": "Compensação de parada",
+          "restore": "Recuperar estimativa após desligamento normal"
         }
       }
     },
@@ -38,7 +40,8 @@
       "names": "Use nomes válidos e comandos distintos.",
       "timing": "Reduza a compensação.",
       "moving": "Pare a persiana primeiro.",
-      "duplicate": "Comando já utilizado neste dispositivo."
+      "duplicate": "Comando já utilizado neste dispositivo.",
+      "pair": "Informe ambos os tempos ou deixe ambos vazios."
     },
     "abort": {
       "reconfigure_successful": "Configuração atualizada."
@@ -51,6 +54,11 @@
       },
       "ref_100": {
         "name": "Marcar aberta (100%)"
+      }
+    },
+    "switch": {
+      "vacation": {
+        "name": "Bloqueio de férias"
       }
     }
   }

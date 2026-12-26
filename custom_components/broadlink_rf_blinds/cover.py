@@ -8,6 +8,8 @@ from homeassistant.core import callback
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.event import async_call_later
 
+from homeassistant.helpers.storage import Store
+
 from . import DOMAIN
 from .motion import plan
 
@@ -27,6 +29,11 @@ class TimedBlind(CoverEntity):
 
     def __init__(self, hass, entry):
         self.cfg = entry.data
+        self.timed = bool(self.cfg.get("rise") and self.cfg.get("fall"))
+        self.vacation = None
+        self.snapshot = Store(hass, 1, f"{DOMAIN}.{entry.entry_id}")
+        if not self.timed:
+            self._attr_supported_features &= ~CoverEntityFeature.SET_POSITION
         self._attr_name = entry.title
         self._attr_unique_id = entry.entry_id
         self._attr_device_info = {"identifiers": {(DOMAIN, entry.entry_id)}, "name": entry.title}
@@ -62,10 +69,15 @@ class TimedBlind(CoverEntity):
 
     @property
     def extra_state_attributes(self):
-        return {"estimated": True, "command_failed": self.fault}
+        return {"estimated": True, "calibrated": self.timed, "command_failed": self.fault}
 
     async def async_added_to_hass(self):
         await super().async_added_to_hass()
+        saved = await self.snapshot.async_load()
+        if saved is not None:
+            await self.snapshot.async_remove()
+            if self.timed and self.cfg.get("restore") and 0 <= saved["position"] <= 100:
+                self.pos = saved["position"]
         self.async_on_remove(self.hass.bus.async_listen_once(
             EVENT_HOMEASSISTANT_STOP, self._shutdown))
 
@@ -74,6 +86,9 @@ class TimedBlind(CoverEntity):
         async with self.guard:
             if self.motion:
                 await self._stop()
+            elif (event is not None and self.timed and self.cfg.get("restore")
+                  and self.pos is not None and not self.fault):
+                await self.snapshot.async_save({"position": self.pos})
 
     async def async_will_remove_from_hass(self):
         await self._shutdown(None)
@@ -136,12 +151,22 @@ class TimedBlind(CoverEntity):
 
     async def _go(self, target):
         async with self.guard:
+            if self.vacation is not False:
+                raise HomeAssistantError("Vacation lock active or unavailable")
             if self.closedown:
                 raise HomeAssistantError("Shutting down")
             if self.motion:
                 if target == self.motion.target:
                     return
                 raise HomeAssistantError("Stop before changing direction or target")
+            if not self.timed:
+                if target not in (0, 100):
+                    raise HomeAssistantError("Set both travel times first")
+                await self._send("up" if target else "down")
+                self.pos = None
+                self.fault = False
+                self.async_write_ha_state()
+                return
             cfg = self.cfg
             try:
                 move = plan(self.pos, target, cfg["rise"], cfg["fall"], cfg["delay"])

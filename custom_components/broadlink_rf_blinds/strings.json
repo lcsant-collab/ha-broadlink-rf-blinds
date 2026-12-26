@@ -4,7 +4,7 @@
     "step": {
       "user": {
         "title": "RF blind",
-        "description": "Use previously learned command names. Measure travel in seconds.",
+        "description": "Optional calibration. Leave both times blank for open, close and stop. For percentages enter both full travel times in seconds.",
         "data": {
           "name": "Name",
           "remote": "BroadLink remote",
@@ -14,12 +14,13 @@
           "stop": "Stop",
           "rise": "Opening time",
           "fall": "Closing time",
-          "delay": "Stop compensation"
+          "delay": "Stop compensation",
+          "restore": "Restore estimate after clean shutdown"
         }
       },
       "reconfigure": {
         "title": "RF blind",
-        "description": "Use previously learned command names. Measure travel in seconds.",
+        "description": "Optional calibration. Leave both times blank for open, close and stop. For percentages enter both full travel times in seconds.",
         "data": {
           "name": "Name",
           "remote": "BroadLink remote",
@@ -29,7 +30,8 @@
           "stop": "Stop",
           "rise": "Opening time",
           "fall": "Closing time",
-          "delay": "Stop compensation"
+          "delay": "Stop compensation",
+          "restore": "Restore estimate after clean shutdown"
         }
       }
     },
@@ -38,7 +40,8 @@
       "names": "Use valid names and distinct commands.",
       "timing": "Reduce compensation.",
       "moving": "Stop the blind first.",
-      "duplicate": "Command already used on this device."
+      "duplicate": "Command already used on this device.",
+      "pair": "Enter both times or leave both blank."
     },
     "abort": {
       "reconfigure_successful": "Configuration updated."
@@ -51,6 +54,11 @@
       },
       "ref_100": {
         "name": "Mark open (100%)"
+      }
+    },
+    "switch": {
+      "vacation": {
+        "name": "Vacation lock"
       }
     }
   }

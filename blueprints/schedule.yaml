@@ -29,6 +29,8 @@ blueprint:
           max: 100
           step: 1
           unit_of_measurement: "%"
+variables:
+  opening: !input target_percent
 mode: single
 triggers:
   - trigger: time
@@ -44,11 +46,19 @@ actions:
         - condition: state
           entity_id: !input vacation
           state: "off"
-        - action: cover.set_cover_position
-          continue_on_error: true
-          target:
-            entity_id: "{{ repeat.item }}"
-          data:
-            position: !input target_percent
+        - choose:
+            - conditions: "{{ opening in [0, 100] }}"
+              sequence:
+                - action: "{{ 'cover.open_cover' if opening == 100 else 'cover.close_cover' }}"
+                  continue_on_error: true
+                  target:
+                    entity_id: "{{ repeat.item }}"
+          default:
+            - action: cover.set_cover_position
+              continue_on_error: true
+              target:
+                entity_id: "{{ repeat.item }}"
+              data:
+                position: !input target_percent
         - delay:
             seconds: 1

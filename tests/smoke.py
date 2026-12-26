@@ -56,6 +56,26 @@ async def main():
     except HomeAssistantError:pass
     assert b.fault and b.current_cover_position is None
     assert await h.config_entries.async_unload(entry.entry_id)
+    form=await h.config_entries.flow.async_init(DOMAIN,context={"source":"user"})
+    simple={k:v for k,v in data.items() if k not in ("rise","fall")}
+    simple["device"]="sample"
+    res=await h.config_entries.flow.async_configure(form["flow_id"],simple)
+    await h.async_block_till_done()
+    b=res["result"].runtime_data
+    assert not b.timed and b.vacation is False
+    fail=False
+    calls.clear()
+    await b.async_open_cover()
+    switch=er.async_get(h).async_get_entity_id("switch",DOMAIN,res["result"].entry_id+"_vacation")
+    assert switch and h.states.is_state(switch,"off"),switch
+    from custom_components.broadlink_rf_blinds.diagnostics import async_get_config_entry_diagnostics
+    flags=await async_get_config_entry_diagnostics(h,res["result"])
+    assert len(flags)==4 and all(type(v) is bool for v in flags.values())
+    await h.services.async_call("switch","turn_on",{"entity_id":switch},blocking=True)
+    try:await b.async_close_cover()
+    except HomeAssistantError:pass
+    await b.async_stop_cover()
+    assert calls==["up","stop"] and b.vacation,(calls,b.vacation,switch)
     print("RF PASS",flush=True)
     from homeassistant.components.blueprint.models import Blueprint, BlueprintInputs
     from homeassistant.util.yaml import load_yaml

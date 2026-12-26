@@ -1,0 +1,30 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'">
+<title>RF Blinds · Calibração / Calibration</title>
+<style>body{background:#112942;color:white;max-width:38rem;margin:6vh auto;padding:1rem;font:18px/1.5 system-ui}input{font:inherit;padding:.4rem;width:24%;border-radius:.4rem}output{display:block;color:#50dfc0;margin-top:.8rem}</style>
+<h1>RF Blinds</h1>
+<p>Opcional · Cronometre três percursos completos em cada direção. Copie as medianas para Reconfigurar. Esta página não aciona motores.</p>
+<p>Optional · Time three full trips each way. Copy the medians into Reconfigure. This page cannot move motors.</p>
+<script>
+for (const name of ["↑ Subida / Opening","↓ Descida / Closing"]) {
+ const box=document.createElement("section")
+ const heading=document.createElement("h2")
+ heading.textContent=name
+ box.append(heading)
+ const out=document.createElement("output")
+ const fields=Array.from({length:3},(_,i)=>{
+  const field=document.createElement("input")
+  Object.assign(field,{type:"number",min:1,max:300,step:"any",placeholder:"s"})
+  field.setAttribute("aria-label",name+" "+(i+1))
+  field.oninput=()=>{
+   const times=fields.map(f=>f.valueAsNumber).sort((a,b)=>a-b)
+   out.textContent=times.every(t=>t>=1&&t<=300)?"Mediana / Median · "+(Math.round(times[1]*20)/20)+" s":"1–300 s × 3"
+  }
+  box.append(field," ")
+  return field
+ })
+ box.append(out)
+ document.body.append(box)
+}
+</script></html>

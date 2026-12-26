@@ -20,7 +20,7 @@ class BlindFlow(config_entries.ConfigFlow, domain=DOMAIN):
 
     async def _form(self, step, data):
         old = self._get_reconfigure_entry() if step == "reconfigure" else None
-        values = dict(old.data) if old else {}
+        values = {k: v for k, v in old.data.items() if v is not None} if old else {}
         errors = {}
         if data is not None:
             data = dict(data)
@@ -34,7 +34,9 @@ class BlindFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 errors["base"] = "names"
             elif len({data[k] for k in ("up", "down", "stop")}) != 3:
                 errors["base"] = "names"
-            elif data["delay"] + 0.25 >= min(data["rise"], data["fall"]):
+            elif ("rise" in data) != ("fall" in data):
+                errors["base"] = "pair"
+            elif "rise" in data and data["delay"] + 0.25 >= min(data["rise"], data["fall"]):
                 errors["delay"] = "timing"
             elif old and old.state == config_entries.ConfigEntryState.LOADED and old.runtime_data.busy:
                 errors["base"] = "moving"
@@ -45,7 +47,7 @@ class BlindFlow(config_entries.ConfigFlow, domain=DOMAIN):
                      for e in self._async_current_entries()):
                 errors["base"] = "duplicate"
             elif old:
-                return self.async_update_reload_and_abort(old, title=data["name"], data_updates=data)
+                return self.async_update_reload_and_abort(old, title=data["name"], data_updates=data | {"rise": data.get("rise"), "fall": data.get("fall")})
             else:
                 return self.async_create_entry(title=data["name"], data=data)
         fields = {
@@ -55,9 +57,12 @@ class BlindFlow(config_entries.ConfigFlow, domain=DOMAIN):
             ),
         }
         for key, default in DEFAULTS.items():
-            fields[vol.Required(key, default=values.get(key, default))] = str
+            field = vol.Required(key, default=values.get(key, default)) if key == "delay" else vol.Optional(key)
+            fields[field] = str
+        fields[vol.Optional("restore", default=values.get("restore", False))] = bool
         for key, low, high, default in (("rise", 1, 300, 20), ("fall", 1, 300, 20), ("delay", 0, 5, 0)):
-            fields[vol.Required(key, default=values.get(key, default))] = selector.NumberSelector(
+            field = vol.Required(key, default=values.get(key, default)) if key == "delay" else vol.Optional(key)
+            fields[field] = selector.NumberSelector(
                 selector.NumberSelectorConfig(min=low, max=high, step=0.05, mode="box", unit_of_measurement="s")
             )
         return self.async_show_form(step_id=step, errors=errors,

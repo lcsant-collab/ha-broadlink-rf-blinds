@@ -2,7 +2,7 @@
 from homeassistant.const import Platform
 
 DOMAIN = "broadlink_rf_blinds"
-PLATFORMS = [Platform.COVER, Platform.BUTTON]
+PLATFORMS = [Platform.COVER, Platform.BUTTON, Platform.SWITCH]
 
 
 async def async_setup_entry(hass, entry):

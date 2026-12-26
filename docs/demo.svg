@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 200">
+<rect width="720" height="200" rx="24" fill="#112942"/>
+<g font-family="sans-serif" fill="white">
+<text x="30" y="40" font-size="16" fill="#50dfc0">RF BLINDS   /   DEMO</text>
+<text x="30" y="86" font-size="24">Demo A · 65%</text>
+<text x="390" y="86" font-size="24">Demo B</text>
+<rect x="30" y="118" width="290" height="16" rx="8" fill="#35526c"/>
+<rect x="30" y="118" width="189" height="16" rx="8" fill="#50dfc0"/>
+<text x="390" y="142" font-size="36">↑　　 ■　　 ↓</text>
+<text x="30" y="176" fill="#bed3e2" font-size="14">Illustration · Dados fictícios</text></g></svg>
