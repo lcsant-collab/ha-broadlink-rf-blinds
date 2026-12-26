@@ -1,0 +1,57 @@
+{
+  "title": "BroadLink RF Blinds",
+  "config": {
+    "step": {
+      "user": {
+        "title": "RF blind",
+        "description": "Use previously learned command names. Measure travel in seconds.",
+        "data": {
+          "name": "Name",
+          "remote": "BroadLink remote",
+          "device": "Learned device",
+          "up": "Open",
+          "down": "Close",
+          "stop": "Stop",
+          "rise": "Opening time",
+          "fall": "Closing time",
+          "delay": "Stop compensation"
+        }
+      },
+      "reconfigure": {
+        "title": "RF blind",
+        "description": "Use previously learned command names. Measure travel in seconds.",
+        "data": {
+          "name": "Name",
+          "remote": "BroadLink remote",
+          "device": "Learned device",
+          "up": "Open",
+          "down": "Close",
+          "stop": "Stop",
+          "rise": "Opening time",
+          "fall": "Closing time",
+          "delay": "Stop compensation"
+        }
+      }
+    },
+    "error": {
+      "remote": "Select a BroadLink remote.",
+      "names": "Use valid names and distinct commands.",
+      "timing": "Reduce compensation.",
+      "moving": "Stop the blind first.",
+      "duplicate": "Command already used on this device."
+    },
+    "abort": {
+      "reconfigure_successful": "Configuration updated."
+    }
+  },
+  "entity": {
+    "button": {
+      "ref_0": {
+        "name": "Mark closed (0%)"
+      },
+      "ref_100": {
+        "name": "Mark open (100%)"
+      }
+    }
+  }
+}

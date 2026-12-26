@@ -1,0 +1,54 @@
+blueprint:
+  name: RF Blinds • Agenda / Schedule
+  description: "One event per automation. Uma ação por automação. 0 = closed / fechada."
+  domain: automation
+  input:
+    blinds:
+      name: Persianas / Blinds
+      selector:
+        entity:
+          filter:
+            - domain: cover
+              integration: broadlink_rf_blinds
+          multiple: true
+    vacation:
+      name: Férias / Vacation
+      selector:
+        entity:
+          filter:
+            - domain: input_boolean
+    at_time:
+      name: Horário / Time
+      selector:
+        time: {}
+    target_percent:
+      name: Abertura / Opening
+      selector:
+        number:
+          min: 0
+          max: 100
+          step: 1
+          unit_of_measurement: "%"
+mode: single
+triggers:
+  - trigger: time
+    at: !input at_time
+conditions:
+  - condition: state
+    entity_id: !input vacation
+    state: "off"
+actions:
+  - repeat:
+      for_each: !input blinds
+      sequence:
+        - condition: state
+          entity_id: !input vacation
+          state: "off"
+        - action: cover.set_cover_position
+          continue_on_error: true
+          target:
+            entity_id: "{{ repeat.item }}"
+          data:
+            position: !input target_percent
+        - delay:
+            seconds: 1

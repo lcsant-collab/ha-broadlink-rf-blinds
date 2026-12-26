@@ -1,0 +1,57 @@
+{
+  "title": "BroadLink RF Blinds",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Persiana RF",
+        "description": "Use nomes de comandos já aprendidos. Meça os tempos em segundos.",
+        "data": {
+          "name": "Nome",
+          "remote": "Controle BroadLink",
+          "device": "Dispositivo aprendido",
+          "up": "Subir",
+          "down": "Descer",
+          "stop": "Parar",
+          "rise": "Tempo de subida",
+          "fall": "Tempo de descida",
+          "delay": "Compensação de parada"
+        }
+      },
+      "reconfigure": {
+        "title": "Persiana RF",
+        "description": "Use nomes de comandos já aprendidos. Meça os tempos em segundos.",
+        "data": {
+          "name": "Nome",
+          "remote": "Controle BroadLink",
+          "device": "Dispositivo aprendido",
+          "up": "Subir",
+          "down": "Descer",
+          "stop": "Parar",
+          "rise": "Tempo de subida",
+          "fall": "Tempo de descida",
+          "delay": "Compensação de parada"
+        }
+      }
+    },
+    "error": {
+      "remote": "Selecione um BroadLink.",
+      "names": "Use nomes válidos e comandos distintos.",
+      "timing": "Reduza a compensação.",
+      "moving": "Pare a persiana primeiro.",
+      "duplicate": "Comando já utilizado neste dispositivo."
+    },
+    "abort": {
+      "reconfigure_successful": "Configuração atualizada."
+    }
+  },
+  "entity": {
+    "button": {
+      "ref_0": {
+        "name": "Marcar fechada (0%)"
+      },
+      "ref_100": {
+        "name": "Marcar aberta (100%)"
+      }
+    }
+  }
+}

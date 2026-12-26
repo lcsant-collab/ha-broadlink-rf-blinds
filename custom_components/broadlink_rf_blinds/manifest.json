@@ -1,0 +1,16 @@
+{
+  "domain": "broadlink_rf_blinds",
+  "name": "BroadLink RF Blinds",
+  "codeowners": [
+    "@lcsant-collab"
+  ],
+  "config_flow": true,
+  "dependencies": [
+    "remote"
+  ],
+  "documentation": "https://github.com/lcsant-collab/ha-broadlink-rf-blinds",
+  "integration_type": "helper",
+  "iot_class": "local_push",
+  "issue_tracker": "https://github.com/lcsant-collab/ha-broadlink-rf-blinds/issues",
+  "version": "0.1.0"
+}
